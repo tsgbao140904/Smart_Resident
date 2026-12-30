@@ -1,0 +1,32 @@
+{
+  "release_version": "HRU-v4.6-RSU-StageB",
+  "promoted_at_utc": "2026-12-18T08:03:59.782956Z",
+  "approved_by_user": true,
+  "phobert_official": {
+    "backbone": "phobert-hru46-P02_v46_cons_prio_dept_llrd (unchanged)",
+    "risk_estimator": "RB4_intrinsic_hgbdt_biz_no_ood (intrinsic_logodds_hgbdt_d2)",
+    "routing_policy": "PB3_no_ood_c18_n08 (selective-routing-rsu-stageB)"
+  },
+  "svm_official": {
+    "model_id": "svm-rsu-SM01_v46_base_rsu",
+    "routing_policy": "SM_R01_ultra_safe",
+    "uses_phobert_signals": false
+  },
+  "previous_release_version": "HRU-v4.6",
+  "artifacts_sha256": {
+    "02_du_lieu_nghien_cuu/dataset_final/manifest.json": "c4f67febd8eadb419dccb68e9b15a6d4cd7cc5e7cca5606e24ff684306cba1c1",
+    "02_du_lieu_nghien_cuu/independent_evaluation/independent_eval_rsu_final.jsonl": "581839856d618e2c96ea59f6f2a0c5605a5b851325c4cecce42b77efe29a6c5e",
+    "04_mo_hinh_hoc_sau/common/final_inference_core.py": "25331a0beeca6905d640b1a99fcd6a1e46b40ad1d0fa159ad6e0a309f14e8519",
+    "04_mo_hinh_hoc_sau/phobert/artifacts/phobert_final/best_model.pt": "b77fb365ed468a48e154f3884805fa9b8a9b4a7d65c014846cd9cfb3587982ee",
+    "04_mo_hinh_hoc_sau/phobert/artifacts/phobert_final/calibrator_phobert_final.json": "5285f6cfa7a66459ebd52409936d073d82d9eb293979addf000913a835a25b73",
+    "04_mo_hinh_hoc_sau/phobert/artifacts/phobert_final/ood_detector_phobert_final.json": "b19555ab0b622c9878dcbdf48c73ed651497735952be01b3d7dec89706e6599b",
+    "04_mo_hinh_hoc_sau/phobert/artifacts/phobert_final/risk_estimator_phobert_final.json": "0b6edfbe7e14f93c08961e5f816afd0f6c9c17f6d14a7a4ebb2043319785e1c3",
+    "04_mo_hinh_hoc_sau/phobert/artifacts/phobert_final/risk_estimator_stageB.joblib": "f9c8a271dd0308d4185faf403c198c728d295faa000809280b2356dabd52106c",
+    "04_mo_hinh_hoc_sau/phobert/artifacts/phobert_final/routing_policy_phobert_final.json": "dd32e698dd2642d0436253b382b1403da2d44ce34843f2d6da94ccfe07722119",
+    "04_mo_hinh_hoc_sau/svm/artifacts/svm_final/svm_final_bundle.joblib": "3c2e6bac30c3527fb695131726a0fc90b4e5f0360cfce10bf67b11d718cb2c2d",
+    "04_mo_hinh_hoc_sau/svm/artifacts/svm_final/calibrator_svm_final.json": "e33edb98fb418a8499f5f8ca990f8a8f717dc9100205fc796f7e5559087a03d9",
+    "04_mo_hinh_hoc_sau/svm/artifacts/svm_final/routing_policy_svm_final.json": "3c2c8e71679b1760037712bff0fe88d57772bcfc67ddec0e2b5135101cc9118c",
+    "04_mo_hinh_hoc_sau/svm/artifacts/svm_final/svm_tfidf_ood_centroids.npy": "45c127df142e51131c15cdf9baa18841c614d39631f29306a2c5b6e80d91d8c4",
+    "04_mo_hinh_hoc_sau/results/metrics/locked_confirmation_rsu_results.json": "6fda2d5eb96fd83a8160efc1262322847d69c50a12f8c4d94d82a22f9552ca57"
+  }
+}

@@ -1,0 +1,59 @@
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.venv_cuda/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node.js / Vite / Expo
+node_modules/
+dist/
+build/
+*.tsbuildinfo
+.expo/
+.expo-shared/
+web-build/
+npm-debug.log*
+yarn-error.log*
+
+# Secrets & Local Environment Files (NEVER commit real secrets)
+.env
+.env.local
+.env.*.local
+backend/.env
+management-web/.env
+resident-mobile/.env
+
+# Runtime Data, Uploads & Local Databases (NEVER commit resident data or PGDATA)
+runtime_data/
+backend/data/pgdata*/
+backend/data/uploads/*
+!backend/data/uploads/.gitkeep
+backend/data/backups/
+backend/data/*.json
+backend/data/*.db
+backend/data/*.db-shm
+backend/data/*.db-wal
+backend/data/*.sqlite*
+*.sql
+!database/*.sql
+*.dump
+*.log
+
+# Large Binary ML Checkpoints, Datasets & External NLP Jars (managed via artifact storage / manifest)
+ml/artifacts/
+ml/datasets/
+
+# IDE & OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db

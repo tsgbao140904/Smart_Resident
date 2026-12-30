@@ -1,0 +1,68 @@
+# Official Docker Compose deployment for Smart Residence with PostgreSQL 17 (Section 48.1).
+# Credentials MUST be provided via environment variables / .env (NEVER hardcode secrets!).
+services:
+  postgres:
+    image: postgres:17.2-alpine
+    environment:
+      POSTGRES_DB: smart_residence
+      POSTGRES_USER: ${POSTGRES_MIGRATOR_USER:-sr_migrator}
+      POSTGRES_PASSWORD: ${POSTGRES_MIGRATOR_PASSWORD:?Set POSTGRES_MIGRATOR_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - smart_residence_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_MIGRATOR_USER:-sr_migrator} -d smart_residence"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  migrate:
+    image: python:3.10-slim
+    working_dir: /app/backend
+    volumes:
+      - ./backend:/app/backend
+    environment:
+      MIGRATION_DATABASE_URL: postgresql+psycopg://${POSTGRES_MIGRATOR_USER:-sr_migrator}:${POSTGRES_MIGRATOR_PASSWORD:?}@postgres:5432/smart_residence
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_MIGRATOR_USER:-sr_migrator}:${POSTGRES_MIGRATOR_PASSWORD:?}@postgres:5432/smart_residence
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: ["sh", "-c", "pip install -q -r requirements.txt && alembic upgrade head"]
+    restart: "no"
+
+  backend:
+    image: python:3.10-slim
+    working_dir: /app/backend
+    volumes:
+      - ./backend:/app/backend
+      - ../04_mo_hinh_hoc_sau:/app/04_mo_hinh_hoc_sau:ro
+      - ../02_du_lieu_nghien_cuu:/app/02_du_lieu_nghien_cuu:ro
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_APP_USER:-sr_app}:${POSTGRES_APP_PASSWORD:?Set POSTGRES_APP_PASSWORD in .env}@postgres:5432/smart_residence
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Set strong JWT_SECRET_KEY in .env}
+      AI_DEVICE: cpu
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    command: ["sh", "-c", "pip install -q -r requirements.txt && uvicorn app.main:app --host 0.0.0.0 --port 8000"]
+
+  management-web:
+    image: node:22-alpine
+    working_dir: /app/web
+    volumes:
+      - ./management-web:/app/web
+    environment:
+      VITE_API_BASE_URL: http://localhost:8000/api
+    ports:
+      - "127.0.0.1:5173:5173"
+    depends_on:
+      - backend
+    command: ["sh", "-c", "npm ci && npm run dev -- --host 0.0.0.0"]
+
+volumes:
+  smart_residence_pgdata:

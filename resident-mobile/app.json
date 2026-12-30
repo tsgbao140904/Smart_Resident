@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "Smart Residence — Cư Dân",
+    "slug": "smart-apartment-resident",
+    "version": "1.0.0",
+    "scheme": "smartapartment",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "platforms": ["android", "ios", "web"],
+    "android": {
+      "package": "vn.qnu.smartapartment.resident",
+      "permissions": ["CAMERA", "READ_MEDIA_IMAGES"]
+    },
+    "ios": {
+      "bundleIdentifier": "vn.qnu.smartapartment.resident",
+      "supportsTablet": true
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-image-picker",
+      "expo-notifications"
+    ]
+  }
+}

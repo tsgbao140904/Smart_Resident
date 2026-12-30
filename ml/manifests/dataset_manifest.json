@@ -1,0 +1,43 @@
+{
+  "dataset_id": "dataset-hru-v46",
+  "version": "4.6.0",
+  "created_at_utc": "2026-12-17T21:33:23.455743Z",
+  "base_v45_samples": 36057,
+  "added_v46_contrastive_samples": 2632,
+  "repaired_train_bio_filled": 7427,
+  "repaired_train_priority_conflicts": 2,
+  "total_samples": 38689,
+  "max_tfidf_cosine_vs_all_eval": 0.7183,
+  "splits": {
+    "train": {
+      "count": 27994,
+      "base_v45": 25978,
+      "added_v46": 2016,
+      "sha256": "f72ab051b5027ca8152e73229e5489313b492d096d836e7aba1d091b6036416b"
+    },
+    "validation": {
+      "count": 2916,
+      "base_v45": 2748,
+      "added_v46": 168,
+      "sha256": "568ced220e5ddc43b30bac649c2b5d66a2dd1e01f21c279fda1a36a9c81c2d0e"
+    },
+    "calibration": {
+      "count": 2242,
+      "base_v45": 2074,
+      "added_v46": 168,
+      "sha256": "ef860bdb2d3eea59462f9e94a951b396c351d302eca6f4b874f36263ad8e5dce"
+    },
+    "risk_control": {
+      "count": 2846,
+      "base_v45": 2678,
+      "added_v46": 168,
+      "sha256": "ce4ca7b12ca8b7cac6de8ae842657997c08851bfd93c3299d10ef5e9f156c34a"
+    },
+    "test": {
+      "count": 2691,
+      "base_v45": 2579,
+      "added_v46": 112,
+      "sha256": "bfff5f820679dce249b3f6cec95d3c279a51479c5467f690b476d95024308055"
+    }
+  }
+}

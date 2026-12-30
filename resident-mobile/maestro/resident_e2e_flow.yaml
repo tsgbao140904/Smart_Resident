@@ -1,0 +1,31 @@
+# Maestro Android/iOS E2E Flow for Smart Residence Resident Mobile App
+# Requires Android Emulator or connected physical Android device with Expo Go / Dev Build installed.
+appId: vn.qnu.smartapartment.resident
+---
+- launchApp
+- assertVisible: "Smart Residence"
+- tapOn:
+    id: "login-username"
+- inputText: "resident_a1"
+- tapOn:
+    id: "login-password"
+- inputText: "Resident@123"
+- tapOn:
+    id: "login-submit"
+- assertVisible: "Xin chào cư dân"
+- tapOn:
+    id: "home-submit-cta"
+- tapOn:
+    id: "incident-description-input"
+- inputText: "Đèn hành lang tầng 5 tòa A bị tắt hoàn toàn từ tối qua, nhờ kỹ thuật kiểm tra giúp."
+- tapOn:
+    id: "incident-submit-btn"
+- assertVisible: "Phản ánh của bạn đã được tiếp nhận."
+- tapOn: "Phản ánh"
+- assertVisible: "PA-2026-"
+- tapOn: "Thông báo"
+- assertVisible: "Cập nhật từ Ban quản lý"
+- tapOn: "Cá nhân"
+- tapOn:
+    id: "logout-btn"
+- assertVisible: "Đăng nhập cư dân"

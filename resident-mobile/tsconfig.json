@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "allowSyntheticDefaultImports": true,
+    "types": [
+      "jest",
+      "react"
+    ]
+  },
+  "include": [
+    "app",
+    "src",
+    "__tests__"
+  ],
+  "extends": "expo/tsconfig.base"
+}

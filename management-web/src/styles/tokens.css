@@ -1,0 +1,53 @@
+/* Smart Residence Design System v2.0 — Semantic Design Tokens (WCAG 2.2 AA Contrast >= 4.5:1) */
+:root {
+  /* Brand & Accent */
+  --sr-primary: #1d4ed8;
+  --sr-primary-hover: #1e40af;
+  --sr-primary-soft: #eff6ff;
+  --sr-primary-border: #bfdbfe;
+
+  /* Neutral Surfaces */
+  --sr-bg: #f6f8fb;
+  --sr-surface: #ffffff;
+  --sr-surface-subtle: #f8fafc;
+  --sr-surface-hover: #f1f5f9;
+  --sr-border: #e2e8f0;
+  --sr-border-strong: #cbd5e1;
+
+  /* Text Hierarchy */
+  --sr-text: #0f172a;
+  --sr-text-secondary: #334155;
+  --sr-text-muted: #475569;
+
+  /* Semantic Status */
+  --sr-success: #15803d;
+  --sr-success-soft: #dcfce7;
+  --sr-success-border: #bbf7d0;
+  --sr-warning: #b45309;
+  --sr-warning-soft: #fef3c7;
+  --sr-warning-border: #fde68a;
+  --sr-danger: #b91c1c;
+  --sr-danger-soft: #fee2e2;
+  --sr-danger-border: #fecaca;
+  --sr-purple: #6d28d9;
+  --sr-purple-soft: #f3e8ff;
+
+  /* Navigation Shell */
+  --sr-sidebar-bg: #0b1220;
+  --sr-sidebar-border: rgba(255, 255, 255, 0.08);
+  --sr-sidebar-text: #cbd5e1;
+  --sr-sidebar-muted: #94a3b8;
+  --sr-sidebar-width: 264px;
+  --sr-sidebar-collapsed: 72px;
+
+  /* Radius & Elevation */
+  --sr-radius-sm: 8px;
+  --sr-radius-md: 12px;
+  --sr-radius-lg: 14px;
+  --sr-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --sr-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --sr-shadow-md: 0 10px 28px rgba(15, 23, 42, 0.10);
+
+  /* Typography */
+  --sr-font: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+}
